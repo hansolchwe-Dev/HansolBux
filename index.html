@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HansolBux — Top Up Robux Via Username Aman & Otomatis 24 Jam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0B1120',
+              card: '#111827',
+              surface: '#1A2336',
+              blue: '#0088FF',
+              cyan: '#00D4FF',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B1120;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0088FF;
+    }
+    /* Glow effects */
+    .electric-glow {
+      box-shadow: 0 0 25px rgba(0, 136, 255, 0.25);
+    }
+    .electric-border {
+      border-color: rgba(0, 212, 255, 0.45);
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.15); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+    .live-dot::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background-color: #10B981;
+      animation: pulse-ring 1.8s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-blue selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-24 md:bottom-6 right-4 left-4 md:left-auto md:w-96 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-slate-900/95 backdrop-blur-md border border-cyan-500/40 text-white px-4 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+      <div id="toast-icon" class="w-8 h-8 rounded-xl bg-blue-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <p id="toast-message" class="text-sm font-medium text-slate-100 leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-[#0B1120]/85 backdrop-blur-xl border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Logo HansolBux -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0088FF] to-[#00D4FF] p-0.5 shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform">
+          <div class="w-full h-full bg-[#0B1120] rounded-[10px] flex items-center justify-center">
+            <!-- Custom SVG Robux-inspired Hex/Bolt Logo -->
+            <svg class="w-5 h-5 text-[#00D4FF]" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L20.5 6.9V17.1L12 22L3.5 17.1V6.9L12 2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M13 7L8.5 13H12L11 17L15.5 11H12L13 7Z" fill="#0088FF" stroke="#00D4FF" stroke-width="1.2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <span class="text-xl font-black tracking-tight text-white">
+          Hansol<span class="bg-gradient-to-r from-[#0088FF] to-[#00D4FF] bg-clip-text text-transparent">Bux</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
+        <a href="#topup" class="hover:text-[#00D4FF] transition-colors">Top Up Robux</a>
+        <a href="#cek-pesanan" class="hover:text-[#00D4FF] transition-colors">Cek Pesanan</a>
+        <a href="#cara-beli" class="hover:text-[#00D4FF] transition-colors">Cara Beli & FAQ</a>
+      </nav>
+
+      <!-- Live Stock Badge -->
+      <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-full">
+        <span class="relative w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+        <span class="text-xs font-semibold text-slate-300 hidden sm:inline">Stok Ready:</span>
+        <span id="live-stock" class="text-xs sm:text-sm font-extrabold text-[#00D4FF]">48.500 R$</span>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Nav Bar -->
+    <div class="flex md:hidden border-t border-slate-800/70 bg-[#0B1120]/95 px-4 py-2 justify-around text-xs font-semibold text-slate-300">
+      <a href="#topup" class="py-1 px-3 rounded-lg hover:bg-slate-800/70 text-[#00D4FF]">Top Up</a>
+      <a href="#cek-pesanan" class="py-1 px-3 rounded-lg hover:bg-slate-800/70">Cek Pesanan</a>
+      <a href="#cara-beli" class="py-1 px-3 rounded-lg hover:bg-slate-800/70">Tutorial Gamepass</a>
+    </div>
+  </header>
+
+  <!-- Compact Hero Banner -->
+  <section class="relative overflow-hidden border-b border-slate-800/70 bg-gradient-to-b from-[#0F1A33] via-[#0B1120] to-[#0B1120]">
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[220px] bg-blue-600/20 blur-[110px] rounded-full pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 relative">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/30 text-cyan-300 text-xs font-semibold mb-3">
+            <span>⚡ Sistem Otomatis 24/7 • Tanpa Login Akun</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+            Top Up Robux Via Username <span class="bg-gradient-to-r from-[#0088FF] to-[#00D4FF] bg-clip-text text-transparent">Aman & Cepat</span>
+          </h1>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 leading-relaxed">
+            Cukup masukkan username Roblox kamu dan buat Gamepass sesuai nominal otomatis. Tanpa password, tanpa ribet, proses langsung jalan setelah bayar.
+          </p>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="grid grid-cols-3 md:grid-cols-1 gap-2.5 shrink-0">
+          <div class="flex items-center gap-2.5 bg-slate-900/80 border border-slate-800 px-3.5 py-2.5 rounded-2xl">
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">100% Aman</p>
+              <p class="text-[11px] text-slate-400 hidden sm:block">Tanpa Password</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 bg-slate-900/80 border border-slate-800 px-3.5 py-2.5 rounded-2xl">
+            <div class="w-8 h-8 rounded-xl bg-blue-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">Pajak 30% Auto</p>
+              <p class="text-[11px] text-slate-400 hidden sm:block">Dihitung Otomatis</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 bg-slate-900/80 border border-slate-800 px-3.5 py-2.5 rounded-2xl">
+            <div class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">QRIS & E-Wallet</p>
+              <p class="text-[11px] text-slate-400 hidden sm:block">Verifikasi Instan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Top-Up Form Section -->
+  <main id="topup" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-28 lg:pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: 3 Step Cards -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- STEP 1: Input Username Roblox -->
+        <div class="bg-[#111827] border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0088FF] to-[#00D4FF] text-[#0B1120] font-black text-sm flex items-center justify-center shadow-md shadow-blue-500/30">1</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-white">Masukkan Username Roblox</h2>
+              <p class="text-xs text-slate-400">Pastikan username benar dan bukan Display Name</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">@</span>
+              <input
+                type="text"
+                id="username-input"
+                placeholder="Contoh: HansolSky"
+                autocomplete="off"
+                class="w-full bg-[#0B1120] border border-slate-700 focus:border-[#00D4FF] focus:ring-2 focus:ring-blue-500/20 rounded-2xl pl-9 pr-4 py-3.5 text-sm sm:text-base text-white placeholder-slate-500 outline-none transition-all"
+              />
+            </div>
+            <button
+              type="button"
+              id="btn-check-user"
+              onclick="checkRobloxUser()"
+              class="bg-gradient-to-r from-[#0088FF] to-[#00A8FF] hover:from-[#0077E6] hover:to-[#0099EE] active:scale-[0.98] text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2 shrink-0"
+            >
+              <svg id="check-spinner" class="hidden animate-spin w-4 h-4 text-white" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+              </svg>
+              <span id="btn-check-text">Cek Akun</span>
+            </button>
+          </div>
+
+          <!-- Quick-fill Demo Usernames -->
+          <div class="flex flex-wrap items-center gap-2 mt-3">
+            <span class="text-xs text-slate-500">Coba cepat:</span>
+            <button type="button" onclick="quickFillUser('HansolSky')" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-slate-700/80 transition-colors">
+              HansolSky
+            </button>
+            <button type="button" onclick="quickFillUser('Builderman')" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-slate-700/80 transition-colors">
+              Builderman
+            </button>
+            <button type="button" onclick="quickFillUser('Roblox')" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-slate-700/80 transition-colors">
+              Roblox
+            </button>
+          </div>
+
+          <!-- Verified Profile Result Card -->
+          <div id="profile-result" class="hidden mt-4 p-4 rounded-2xl bg-[#0B1120] border border-cyan-500/40 electric-glow transition-all">
+            <div class="flex items-center gap-4">
+              <div class="relative shrink-0">
+                <img
+                  id="profile-avatar"
+                  src=""
+                  alt="Roblox Avatar"
+                  onerror="this.src='https://placehold.co/150x150/0088FF/FFFFFF?text=RBX'"
+                  class="w-16 h-16 rounded-full object-cover border-2 border-[#00D4FF] bg-slate-800"
+                />
+                <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center border-2 border-[#0B1120]">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                </span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 id="profile-display-name" class="text-base font-extrabold text-white truncate">HansolSky</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Akun Ditemukan</span>
+                </div>
+                <p id="profile-username" class="text-xs text-cyan-400 font-medium mt-0.5">@HansolSky</p>
+                <p class="text-[11px] text-slate-500 mt-1">User ID: <span id="profile-userid" class="font-mono text-slate-300">4829104412</span></p>
+              </div>
+              <button type="button" onclick="resetProfile()" class="text-xs text-slate-400 hover:text-rose-400 px-2.5 py-1.5 rounded-xl hover:bg-slate-800 transition-colors">
+                Ganti
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Pilih Nominal Robux -->
+        <div class="bg-[#111827] border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0088FF] to-[#00D4FF] text-[#0B1120] font-black text-sm flex items-center justify-center shadow-md shadow-blue-500/30">2</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-white">Pilih Nominal Robux</h2>
+                <p class="text-xs text-slate-400">Rate terbaik: <span class="text-cyan-400 font-semibold">Rp 135 / Robux bersih</span></p>
+              </div>
+            </div>
+            <span class="hidden sm:inline-block text-xs font-semibold px-3 py-1 rounded-full bg-blue-500/10 text-cyan-300 border border-blue-500/20">
+              Pajak 30% Ditanggung Pembeli
+            </span>
+          </div>
+
+          <!-- Package Grid -->
+          <div id="package-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <!-- Populated by JavaScript -->
+          </div>
+
+          <!-- Custom Nominal Box -->
+          <div class="mt-5 p-4 rounded-2xl bg-[#0B1120] border border-slate-800">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <label for="custom-robux-input" class="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                Atau Masukkan Jumlah Custom (50 – 10.000 R$)
+              </label>
+              <span class="text-xs text-cyan-400 font-semibold">Kelipatan bebas</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="relative flex-1">
+                <input
+                  type="number"
+                  id="custom-robux-input"
+                  min="50"
+                  max="10000"
+                  value="100"
+                  oninput="handleCustomInput(this.value)"
+                  class="w-full bg-[#111827] border border-slate-700 focus:border-[#00D4FF] rounded-xl px-4 py-2.5 text-base font-extrabold text-white outline-none"
+                />
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-cyan-400">R$ Bersih</span>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-[11px] text-slate-400">Harga Gamepass</p>
+                <p id="inline-gp-price" class="text-sm font-extrabold text-amber-400">143 R$</p>
+              </div>
+            </div>
+
+            <input
+              type="range"
+              id="custom-robux-slider"
+              min="50"
+              max="5000"
+              step="10"
+              value="100"
+              oninput="handleCustomInput(this.value)"
+              class="w-full mt-3 accent-[#0088FF] cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <!-- STEP 3: Panduan Gamepass & Metode Pembayaran -->
+        <div class="bg-[#111827] border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0088FF] to-[#00D4FF] text-[#0B1120] font-black text-sm flex items-center justify-center shadow-md shadow-blue-500/30">3</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-white">Atur Gamepass & Metode Pembayaran</h2>
+              <p class="text-xs text-slate-400">Siapkan Gamepass sebelum menyelesaikan pembayaran</p>
+            </div>
+          </div>
+
+          <!-- Dynamic Gamepass Instruction Box -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-blue-950/60 to-[#0B1120] border border-blue-500/35 mb-6">
+            <div class="flex items-start justify-between gap-3 flex-wrap">
+              <div>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded-lg mb-2">
+                  🎯 Wajib Diatur di Akun Roblox Kamu
+                </span>
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                  Buat Gamepass seharga
+                  <span id="guide-gp-price" class="inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-[#0088FF] text-white font-black text-base sm:text-lg shadow-md shadow-blue-600/30">143 Robux</span>
+                  agar kamu menerima <span id="guide-net-robux" class="font-bold text-emerald-400">100 Robux</span> bersih (setelah potong pajak 30% Roblox).
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="copyGamepassPrice()"
+                class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 active:scale-95 text-cyan-300 border border-cyan-500/30 text-xs font-bold px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 transition-all"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>Salin Harga Gamepass</span>
+              </button>
+            </div>
+
+            <!-- Regional Pricing Warning -->
+            <div class="mt-3.5 pt-3.5 border-t border-blue-500/20 flex items-start gap-2.5 text-xs text-amber-300/95">
+              <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              <p>
+                <strong>Penting:</strong> Pastikan opsi <em>Regional Pricing</em> pada pengaturan harga Gamepass dalam keadaan <strong>MATI (OFF)</strong> agar harga tidak berubah otomatis di sistem kami.
+              </p>
+            </div>
+          </div>
+
+          <!-- Payment Methods -->
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Pilih Metode Pembayaran</h3>
+          <div id="payment-methods" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Sticky Order Summary -->
+      <div class="lg:col-span-4 lg:sticky lg:top-24">
+        <div class="bg-[#111827] border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl">
+          <h3 class="text-base font-extrabold text-white pb-3.5 border-b border-slate-800 flex items-center justify-between">
+            <span>Ringkasan Pesanan</span>
+            <span class="text-xs font-semibold text-cyan-400">Via Gamepass</span>
+          </h3>
+
+          <div class="space-y-3 py-4 text-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Username Tujuan</span>
+              <span id="summary-username" class="font-bold text-slate-300">Belum dipilih</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Robux Diterima (Bersih)</span>
+              <span id="summary-net-robux" class="font-extrabold text-emerald-400">100 R$</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Harga Gamepass Wajib</span>
+              <span id="summary-gp-price" class="font-bold text-amber-400">143 R$</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Metode Bayar</span>
+              <span id="summary-payment" class="font-semibold text-white">QRIS Instan</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Biaya Layanan</span>
+              <span id="summary-fee" class="font-semibold text-slate-300">Rp 0</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800">
+            <div class="flex justify-between items-baseline mb-4">
+              <span class="text-sm font-bold text-slate-300">Total Pembayaran</span>
+              <span id="summary-total-idr" class="text-2xl font-black bg-gradient-to-r from-[#0088FF] to-[#00D4FF] bg-clip-text text-transparent">
+                Rp 13.500
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onclick="openCheckoutModal()"
+              class="w-full bg-gradient-to-r from-[#0088FF] to-[#00D4FF] hover:opacity-95 active:scale-[0.98] text-[#0B1120] font-black text-base py-4 px-6 rounded-2xl shadow-lg shadow-blue-500/30 transition-all flex items-center justify-center gap-2"
+            >
+              <span>Beli Sekarang</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+            <p class="text-[11px] text-center text-slate-500 mt-3">
+              Robux masuk ke kolom <em>Pending Robux</em> akunmu (estimasi 5–7 hari aturan resmi Roblox).
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Mobile Sticky Bottom Checkout Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-[#111827]/95 backdrop-blur-xl border-t border-slate-800 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div>
+        <p class="text-[11px] text-slate-400">Total Bayar (<span id="mobile-bar-robux" class="text-cyan-400 font-bold">100 R$</span>)</p>
+        <p id="mobile-bar-total" class="text-lg font-black text-white">Rp 13.500</p>
+      </div>
+      <button
+        type="button"
+        onclick="openCheckoutModal()"
+        class="bg-gradient-to-r from-[#0088FF] to-[#00D4FF] active:scale-95 text-[#0B1120] font-black text-sm px-6 py-3 rounded-2xl shadow-lg shadow-blue-500/25"
+      >
+        Beli Sekarang
+      </button>
+    </div>
+  </div>
+
+  <!-- Cek Status Pesanan Section -->
+  <section id="cek-pesanan" class="border-t border-slate-800/80 bg-[#0E1526] py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Lacak Transaksi Real-Time</span>
+        <h2 class="text-2xl font-black text-white mt-1">Cek Status Pesanan</h2>
+        <p class="text-sm text-slate-400 mt-1">Masukkan Nomor Invoice (contoh: HSB-20261214-8821) atau Username Roblox kamu.</p>
+      </div>
+
+      <div class="bg-[#111827] border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-xl">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            type="text"
+            id="track-input"
+            placeholder="Masukkan Order ID (cth: HSB-20261214-8821) atau Username..."
+            class="flex-1 bg-[#0B1120] border border-slate-700 focus:border-[#00D4FF] rounded-2xl px-4 py-3.5 text-sm text-white placeholder-slate-500 outline-none"
+          />
+          <button
+            type="button"
+            onclick="trackOrder()"
+            class="bg-[#0088FF] hover:bg-[#0077E6] active:scale-95 text-white font-bold text-sm px-6 py-3.5 rounded-2xl transition-all shrink-0"
+          >
+            Lacak Pesanan
+          </button>
+        </div>
+
+        <!-- Sample Quick Track -->
+        <div class="flex flex-wrap items-center gap-2 mt-3 text-xs text-slate-400">
+          <span>Contoh invoice:</span>
+          <button type="button" onclick="quickTrack('HSB-20261214-8821')" class="text-cyan-400 hover:underline font-mono">HSB-20261214-8821</button>
+          <span>•</span>
+          <button type="button" onclick="quickTrack('HSB-20261214-7410')" class="text-cyan-400 hover:underline font-mono">HSB-20261214-7410</button>
+        </div>
+
+        <!-- Track Result Output -->
+        <div id="track-result" class="mt-5 space-y-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cara Membeli & FAQ Section -->
+  <section id="cara-beli" class="border-t border-slate-800/80 py-12 pb-28 lg:pb-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Panduan & Bantuan</span>
+        <h2 class="text-2xl font-black text-white mt-1">Cara Membeli & Pertanyaan Umum (FAQ)</h2>
+      </div>
+
+      <div class="space-y-3" id="faq-container">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#080D19] py-8 pb-24 lg:pb-8 text-center sm:text-left">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="text-lg font-black text-white">Hansol<span class="text-[#00D4FF]">Bux</span></span>
+        <span class="text-xs text-slate-500">© 2026 All Rights Reserved.</span>
+      </div>
+      <p class="text-xs text-slate-500 max-w-md text-center sm:text-right">
+        HansolBux tidak berafiliasi secara resmi dengan Roblox Corporation. Semua merek dagang adalah milik masing-masing pemiliknya.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Payment & Verification Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#111827] border border-slate-700/90 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <!-- Close Button -->
+      <button type="button" onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="mb-4">
+        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-blue-500/15 text-cyan-300">Invoice Pembayaran</span>
+        <h3 id="modal-order-id" class="text-lg font-black text-white font-mono mt-2">HSB-20261214-8821</h3>
+        <p class="text-xs text-slate-400">Tujuan: <span id="modal-username" class="text-white font-bold">@HansolSky</span> • Terima <span id="modal-net-robux" class="text-emerald-400 font-bold">100 R$</span></p>
+      </div>
+
+      <!-- Step Simulation Indicator -->
+      <div id="modal-status-banner" class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+          <p id="modal-status-text" class="text-xs font-bold text-amber-300">Menunggu Pembayaran...</p>
+        </div>
+      </div>
+
+      <!-- QRIS / Payment Box -->
+      <div id="modal-payment-box" class="bg-[#0B1120] border border-slate-800 rounded-2xl p-4 text-center mb-4">
+        <p class="text-xs text-slate-400 mb-1">Total Tagihan (<span id="modal-method-name" class="text-cyan-400 font-semibold">QRIS Instan</span>)</p>
+        <p id="modal-total-idr" class="text-2xl font-black text-white mb-3">Rp 13.500</p>
+
+        <!-- Stylized SVG QRIS Code -->
+        <div class="w-44 h-44 mx-auto bg-white p-3 rounded-2xl shadow-inner flex items-center justify-center">
+          <svg viewBox="0 0 100 100" class="w-full h-full text-slate-900">
+            <rect x="5" y="5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="11" y="11" width="13" height="13" fill="currentColor"/>
+            <rect x="70" y="5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="76" y="11" width="13" height="13" fill="currentColor"/>
+            <rect x="5" y="70" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="11" y="76" width="13" height="13" fill="currentColor"/>
+            <rect x="38" y="8" width="8" height="8" fill="currentColor"/>
+            <rect x="52" y="14" width="10" height="6" fill="currentColor"/>
+            <rect x="40" y="24" width="14" height="6" fill="currentColor"/>
+            <rect x="8" y="38" width="12" height="8" fill="currentColor"/>
+            <rect x="26" y="42" width="10" height="14" fill="currentColor"/>
+            <rect x="42" y="42" width="16" height="16" fill="#0088FF"/>
+            <rect x="64" y="38" width="12" height="10" fill="currentColor"/>
+            <rect x="82" y="44" width="12" height="14" fill="currentColor"/>
+            <rect x="38" y="64" width="8" height="14" fill="currentColor"/>
+            <rect x="52" y="68" width="16" height="8" fill="currentColor"/>
+            <rect x="74" y="66" width="18" height="10" fill="currentColor"/>
+            <rect x="48" y="84" width="14" height="10" fill="currentColor"/>
+            <rect x="70" y="82" width="12" height="12" fill="currentColor"/>
+          </svg>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-2.5">Scan QRIS menggunakan DANA, GoPay, OVO, ShopeePay, atau Mobile Banking.</p>
+      </div>
+
+      <!-- Gamepass Verification Checklist -->
+      <div class="bg-[#0B1120] border border-slate-800 rounded-2xl p-3.5 mb-4 space-y-2 text-xs">
+        <p class="font-bold text-slate-300">Checklist Verifikasi Otomatis:</p>
+        <div class="flex items-center gap-2 text-slate-300">
+          <span id="chk-1" class="text-cyan-400">●</span>
+          <span>Username Roblox: <strong id="chk-user" class="text-white">@HansolSky</strong></span>
+        </div>
+        <div class="flex items-center gap-2 text-slate-300">
+          <span id="chk-2" class="text-cyan-400">●</span>
+          <span>Gamepass wajib terpasang: <strong id="chk-gp" class="text-amber-400">143 Robux</strong></span>
+        </div>
+        <div class="flex items-center gap-2 text-slate-300">
+          <span id="chk-3" class="text-slate-500">○</span>
+          <span id="chk-3-text" class="text-slate-400">Bot HansolBux membeli Gamepass otomatis</span>
+        </div>
+      </div>
+
+      <!-- Interactive Demo Action Button -->
+      <button
+        type="button"
+        id="btn-simulate-pay"
+        onclick="simulatePaymentFlow()"
+        class="w-full bg-gradient-to-r from-[#0088FF] to-[#00D4FF] hover:opacity-95 active:scale-[0.98] text-[#0B1120] font-black text-sm py-3.5 px-5 rounded-2xl shadow-lg shadow-blue-500/25 transition-all"
+      >
+        Simulasikan Pembayaran Sukses
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & KONFIGURASI TOKO HANSOLBUX
+    // =========================================================================
+    const RATE_PER_ROBUX = 135; // Rp 135 per Robux bersih
+    let currentStock = 48500;
+
+    const state = {
+      user: null,
+      netRobux: 100,
+      paymentMethod: { id: 'qris', name: 'QRIS Instan', fee: 0, badge: 'Otomatis' },
+      activeOrderId: null
+    };
+
+    const packages = [
+      { robux: 50, popular: false },
+      { robux: 100, popular: true },
+      { robux: 200, popular: false },
+      { robux: 400, popular: true },
+      { robux: 800, popular: false },
+      { robux: 1000, popular: true },
+      { robux: 2000, popular: false },
+      { robux: 5000, popular: false }
+    ];
+
+    const paymentMethods = [
+      { id: 'qris', name: 'QRIS Instan', desc: 'Semua E-Wallet & M-Banking', fee: 0, badge: 'Gratis Admin' },
+      { id: 'dana', name: 'DANA', desc: 'Verifikasi otomatis 24 jam', fee: 1000, badge: 'Instan' },
+      { id: 'gopay', name: 'GoPay', desc: 'Bayar langsung dari aplikasi Gojek', fee: 1000, badge: 'Instan' },
+      { id: 'ovo', name: 'OVO', desc: 'Notifikasi push ke nomor OVO', fee: 1000, badge: 'Instan' },
+      { id: 'va', name: 'Virtual Account (BCA/BRI/Mandiri)', desc: 'Transfer bank otomatis', fee: 2500, badge: 'Bank' }
+    ];
+
+    const mockUsers = {
+      hansolsky: {
+        userId: 4829104412,
+        username: 'HansolSky',
+        displayName: 'Hansol',
+        avatarUrl: 'https://tr.rbxcdn.com/30DAY-AvatarHeadshot-310966282D3529E36976BF6B07B1DC90-Png/150/150/AvatarHeadshot/Png/noFilter'
+      },
+      builderman: {
+        userId: 156,
+        username: 'Builderman',
+        displayName: 'Builderman',
+        avatarUrl: 'https://tr.rbxcdn.com/30DAY-AvatarHeadshot-72B9A9E52D5D9B4A1A8F992C19E71474-Png/150/150/AvatarHeadshot/Png/noFilter'
+      },
+      roblox: {
+        userId: 1,
+        username: 'Roblox',
+        displayName: 'Roblox',
+        avatarUrl: 'https://tr.rbxcdn.com/30DAY-AvatarHeadshot-1452C44B7E74159D1405C2232D2E15F9-Png/150/150/AvatarHeadshot/Png/noFilter'
+      }
+    };
+
+    // Simpan riwayat pesanan di memori + localStorage
+    let ordersHistory = [
+      {
+        orderId: 'HSB-20261214-8821',
+        username: 'HansolSky',
+        netRobux: 400,
+        gpPrice: 572,
+        totalIdr: 54000,
+        method: 'QRIS Instan',
+        status: 'COMPLETED',
+        statusLabel: 'Robux Berhasil Dikirim (Pending 5-7 Hari)',
+        time: 'Hari ini, 18:42 WIB'
+      },
+      {
+        orderId: 'HSB-20261214-7410',
+        username: 'Builderman',
+        netRobux: 100,
+        gpPrice: 143,
+        totalIdr: 13500,
+        method: 'DANA',
+        status: 'COMPLETED',
+        statusLabel: 'Robux Berhasil Dikirim (Pending 5-7 Hari)',
+        time: 'Hari ini, 16:15 WIB'
+      }
+    ];
+
+    const faqs = [
+      {
+        q: '1. Bagaimana cara membuat Gamepass untuk menerima Robux?',
+        a: 'Buka <strong>create.roblox.com</strong> melalui browser HP/PC, login ke akun kamu, pilih menu <strong>Creations</strong> → klik Place/Experience kamu → pilih <strong>Monetization → Passes</strong> → klik <strong>Create a Pass</strong>. Setelah dibuat, buka Pass tersebut → masuk ke menu <strong>Sales</strong> → aktifkan <em>Item for Sale</em> → masukkan harga sesuai instruksi di web HansolBux → klik <strong>Save Changes</strong>.'
+      },
+      {
+        q: '2. Kenapa harga Gamepass lebih tinggi dari Robux yang diterima?',
+        a: 'Roblox menerapkan pajak transaksi sebesar <strong>30%</strong> untuk setiap penjualan Gamepass. Sistem HansolBux otomatis menghitungkan selisihnya (rumus: <code>Robux Bersih ÷ 0.7</code> dibulatkan ke atas) agar jumlah Robux yang masuk ke akunmu tetap utuh sesuai pesanan.'
+      },
+      {
+        q: '3. Kapan Robux bisa langsung dipakai setelah pesanan sukses?',
+        a: 'Setelah bot HansolBux membeli Gamepass kamu, Robux akan langsung masuk ke status <strong>Pending Robux</strong> di halaman transaksi Roblox kamu dan akan otomatis menjadi saldo aktif dalam waktu <strong>5 hingga 7 hari</strong> sesuai kebijakan standar Roblox.'
+      },
+      {
+        q: '4. Apakah aman tanpa memberikan password?',
+        a: '100% aman. HansolBux tidak pernah meminta password, email, maupun kode verifikasi 2 langkah (2FA) akun Roblox kamu.'
+      }
+    ];
+
+    // =========================================================================
+    // HELPER FORMATTING & TOAST
+    // =========================================================================
+    const formatIDR = (num) => 'Rp ' + num.toLocaleString('id-ID');
+    const formatNum = (num) => num.toLocaleString('id-ID');
+    const calcGamepassPrice = (netRobux) => Math.ceil(netRobux / 0.7);
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }, 3200);
+    }
+
+    // =========================================================================
+    // RENDER PAKET, METODE BAYAR & FAQ
+    // =========================================================================
+    function renderPackages() {
+      const grid = document.getElementById('package-grid');
+      grid.innerHTML = packages.map(pkg => {
+        const isSelected = state.netRobux === pkg.robux;
+        const priceIdr = pkg.robux * RATE_PER_ROBUX;
+        const gpPrice = calcGamepassPrice(pkg.robux);
+        return `
+          <button
+            type="button"
+            onclick="selectPackage(${pkg.robux})"
+            class="relative text-left p-3.5 rounded-2xl border transition-all active:scale-95 ${
+              isSelected
+                ? 'bg-blue-600/15 border-[#00D4FF] electric-glow'
+                : 'bg-[#0B1120] border-slate-800 hover:border-slate-700'
+            }"
+          >
+            ${pkg.popular ? `<span class="absolute -top-2.5 right-2.5 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-gradient-to-r from-[#0088FF] to-[#00D4FF] text-[#0B1120]">Populer</span>` : ''}
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="w-4 h-4 rounded-md bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-[10px] font-black">R$</span>
+              <span class="text-base sm:text-lg font-black text-white">${formatNum(pkg.robux)}</span>
+            </div>
+            <p class="text-xs font-bold text-cyan-400">${formatIDR(priceIdr)}</p>
+            <p class="text-[10px] text-slate-500 mt-1">GP: ${formatNum(gpPrice)} R$</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderPaymentMethods() {
+      const container = document.getElementById('payment-methods');
+      container.innerHTML = paymentMethods.map(pm => {
+        const isSelected = state.paymentMethod.id === pm.id;
+        return `
+          <button
+            type="button"
+            onclick="selectPayment('${pm.id}')"
+            class="flex items-center justify-between p-3.5 rounded-2xl border text-left transition-all active:scale-[0.99] ${
+              isSelected
+                ? 'bg-blue-600/15 border-[#00D4FF] electric-glow'
+                : 'bg-[#0B1120] border-slate-800 hover:border-slate-700'
+            }"
+          >
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-white">${pm.name}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-cyan-300">${pm.badge}</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">${pm.desc}</p>
+            </div>
+            <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+              isSelected ? 'border-[#00D4FF]' : 'border-slate-600'
+            }">
+              ${isSelected ? '<span class="w-2.5 h-2.5 rounded-full bg-[#00D4FF]"></span>' : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFaqs() {
+      const container = document.getElementById('faq-container');
+      container.innerHTML = faqs.map((item, idx) => `
+        <div class="bg-[#111827] border border-slate-800 rounded-2xl overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleFaq(${idx})"
+            class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-bold text-sm sm:text-base text-white hover:text-cyan-300 transition-colors"
+          >
+            <span>${item.q}</span>
+            <svg id="faq-icon-${idx}" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${idx === 0 ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="faq-body-${idx}" class="${idx === 0 ? '' : 'hidden'} px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    // =========================================================================
+    // LOGIKA CEK USERNAME ROBLOX (LIVE API DENGAN FALLBACK MOCK OTOMATIS)
+    // =========================================================================
+    function quickFillUser(username) {
+      document.getElementById('username-input').value = username;
+      checkRobloxUser();
+    }
+
+    async function checkRobloxUser() {
+      const inputEl = document.getElementById('username-input');
+      const rawUsername = inputEl.value.trim().replace(/^@/, '');
+
+      if (!rawUsername || rawUsername.length < 3) {
+        showToast('Masukkan minimal 3 karakter username Roblox.');
+        inputEl.focus();
+        return;
+      }
+
+      const btnText = document.getElementById('btn-check-text');
+      const spinner = document.getElementById('check-spinner');
+      btnText.textContent = 'Mengecek...';
+      spinner.classList.remove('hidden');
+
+      let resolvedUser = null;
+
+      try {
+        // Coba panggil Roblox API atau proxy publik jika diizinkan CORS
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3500);
+
+        const res = await fetch('https://users.roproxy.com/v1/usernames/users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ usernames: [rawUsername], excludeBannedUsers: true }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (res.ok) {
+          const data = await res.json();
+          if (data.data && data.data.length > 0) {
+            const u = data.data[0];
+            let avatarUrl = `https://placehold.co/150x150/0088FF/FFFFFF?text=${encodeURIComponent(u.name.slice(0, 2).toUpperCase())}`;
+            try {
+              const thumbRes = await fetch(`https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=${u.id}&size=150x150&format=Png&isCircular=true`);
+              if (thumbRes.ok) {
+                const thumbData = await thumbRes.json();
+                if (thumbData.data?.[0]?.imageUrl) {
+                  avatarUrl = thumbData.data[0].imageUrl;
+                }
+              }
+            } catch (_) {}
+
+            resolvedUser = {
+              userId: u.id,
+              username: u.name,
+              displayName: u.displayName,
+              avatarUrl
+            };
+          }
+        }
+      } catch (_) {
+        // Fallback otomatis ke simulasi realistis jika jaringan/CORS membatasi preview
+      }
+
+      if (!resolvedUser) {
+        const key = rawUsername.toLowerCase();
+        if (mockUsers[key]) {
+          resolvedUser = mockUsers[key];
+        } else {
+          // Buat profil simulasi realistis untuk username apapun
+          const pseudoId = Math.abs(rawUsername.split('').reduce((acc, ch) => acc * 31 + ch.charCodeAt(0), 7)) % 899999999 + 100000000;
+          resolvedUser = {
+            userId: pseudoId,
+            username: rawUsername,
+            displayName: rawUsername,
+            avatarUrl: `https://placehold.co/150x150/0088FF/FFFFFF?text=${encodeURIComponent(rawUsername.slice(0, 2).toUpperCase())}`
+          };
+        }
+      }
+
+      state.user = resolvedUser;
+      displayProfile(resolvedUser);
+      updateSummary();
+
+      btnText.textContent = 'Cek Akun';
+      spinner.classList.add('hidden');
+      showToast(`Akun @${resolvedUser.username} berhasil ditemukan!`);
+    }
+
+    function displayProfile(user) {
+      const card = document.getElementById('profile-result');
+      document.getElementById('profile-avatar').src = user.avatarUrl;
+      document.getElementById('profile-display-name').textContent = user.displayName;
+      document.getElementById('profile-username').textContent = '@' + user.username;
+      document.getElementById('profile-userid').textContent = user.userId;
+      card.classList.remove('hidden');
+    }
+
+    function resetProfile() {
+      state.user = null;
+      document.getElementById('profile-result').classList.add('hidden');
+      document.getElementById('username-input').value = '';
+      document.getElementById('username-input').focus();
+      updateSummary();
+    }
+
+    // =========================================================================
+    // LOGIKA NOMINAL, PAJAK 30% & RINGKASAN
+    // =========================================================================
+    function selectPackage(robux) {
+      state.netRobux = robux;
+      document.getElementById('custom-robux-input').value = robux;
+      document.getElementById('custom-robux-slider').value = Math.min(robux, 5000);
+      renderPackages();
+      updateSummary();
+    }
+
+    function handleCustomInput(val) {
+      let num = parseInt(val, 10);
+      if (isNaN(num)) num = 50;
+      if (num > 10000) num = 10000;
+      state.netRobux = Math.max(10, num);
+      document.getElementById('custom-robux-input').value = state.netRobux;
+      document.getElementById('custom-robux-slider').value = Math.min(state.netRobux, 5000);
+      renderPackages();
+      updateSummary();
+    }
+
+    function selectPayment(id) {
+      const found = paymentMethods.find(p => p.id === id);
+      if (found) {
+        state.paymentMethod = found;
+        renderPaymentMethods();
+        updateSummary();
+      }
+    }
+
+    function updateSummary() {
+      const net = Math.max(50, state.netRobux);
+      const gpPrice = calcGamepassPrice(net);
+      const subtotalIdr = net * RATE_PER_ROBUX;
+      const totalIdr = subtotalIdr + state.paymentMethod.fee;
+
+      // Update panduan Gamepass
+      document.getElementById('inline-gp-price').textContent = `${formatNum(gpPrice)} R$`;
+      document.getElementById('guide-gp-price').textContent = `${formatNum(gpPrice)} Robux`;
+      document.getElementById('guide-net-robux').textContent = `${formatNum(net)} Robux`;
+
+      // Update sidebar ringkasan
+      const sumUserEl = document.getElementById('summary-username');
+      if (state.user) {
+        sumUserEl.textContent = '@' + state.user.username;
+        sumUserEl.className = 'font-extrabold text-cyan-400';
+      } else {
+        sumUserEl.textContent = 'Belum dipilih';
+        sumUserEl.className = 'font-bold text-slate-400';
+      }
+
+      document.getElementById('summary-net-robux').textContent = `${formatNum(net)} R$`;
+      document.getElementById('summary-gp-price').textContent = `${formatNum(gpPrice)} R$`;
+      document.getElementById('summary-payment').textContent = state.paymentMethod.name;
+      document.getElementById('summary-fee').textContent = state.paymentMethod.fee === 0 ? 'Rp 0' : formatIDR(state.paymentMethod.fee);
+      document.getElementById('summary-total-idr').textContent = formatIDR(totalIdr);
+
+      // Update mobile bottom bar
+      document.getElementById('mobile-bar-robux').textContent = `${formatNum(net)} R$`;
+      document.getElementById('mobile-bar-total').textContent = formatIDR(totalIdr);
+    }
+
+    function copyGamepassPrice() {
+      const gpPrice = calcGamepassPrice(Math.max(50, state.netRobux));
+      const tempInput = document.createElement('input');
+      tempInput.value = gpPrice.toString();
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Harga Gamepass (${gpPrice} Robux) berhasil disalin!`);
+    }
+
+    // =========================================================================
+    // MODAL CHECKOUT & SIMULASI PROSES PENGIRIMAN OTOMATIS
+    // =========================================================================
+    function openCheckoutModal() {
+      if (!state.user) {
+        showToast('Silakan masukkan dan cek Username Roblox kamu terlebih dahulu!');
+        document.getElementById('username-input').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('username-input').focus();
+        return;
+      }
+
+      if (state.netRobux < 50) {
+        showToast('Minimal pembelian adalah 50 Robux bersih.');
+        return;
+      }
+
+      const net = state.netRobux;
+      const gpPrice = calcGamepassPrice(net);
+      const totalIdr = net * RATE_PER_ROBUX + state.paymentMethod.fee;
+      const randomCode = Math.floor(1000 + Math.random() * 9000);
+      const orderId = `HSB-20261214-${randomCode}`;
+
+      state.activeOrderId = orderId;
+
+      document.getElementById('modal-order-id').textContent = orderId;
+      document.getElementById('modal-username').textContent = '@' + state.user.username;
+      document.getElementById('modal-net-robux').textContent = `${formatNum(net)} R$`;
+      document.getElementById('modal-method-name').textContent = state.paymentMethod.name;
+      document.getElementById('modal-total-idr').textContent = formatIDR(totalIdr);
+
+      document.getElementById('chk-user').textContent = '@' + state.user.username;
+      document.getElementById('chk-gp').textContent = `${formatNum(gpPrice)} Robux`;
+      document.getElementById('chk-3').textContent = '○';
+      document.getElementById('chk-3').className = 'text-slate-500';
+      document.getElementById('chk-3-text').textContent = 'Bot HansolBux membeli Gamepass otomatis';
+      document.getElementById('chk-3-text').className = 'text-slate-400';
+
+      const banner = document.getElementById('modal-status-banner');
+      banner.className = 'p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 mb-4';
+      banner.innerHTML = `
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+          <p class="text-xs font-bold text-amber-300">Menunggu Pembayaran...</p>
+        </div>
+      `;
+
+      const simBtn = document.getElementById('btn-simulate-pay');
+      simBtn.disabled = false;
+      simBtn.textContent = 'Simulasikan Pembayaran Sukses';
+      simBtn.className = 'w-full bg-gradient-to-r from-[#0088FF] to-[#00D4FF] hover:opacity-95 active:scale-[0.98] text-[#0B1120] font-black text-sm py-3.5 px-5 rounded-2xl shadow-lg shadow-blue-500/25 transition-all';
+
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function simulatePaymentFlow() {
+      const simBtn = document.getElementById('btn-simulate-pay');
+      const banner = document.getElementById('modal-status-banner');
+      const net = state.netRobux;
+      const gpPrice = calcGamepassPrice(net);
+      const totalIdr = net * RATE_PER_ROBUX + state.paymentMethod.fee;
+
+      simBtn.disabled = true;
+      simBtn.textContent = 'Memproses Transaksi...';
+      simBtn.className = 'w-full bg-slate-800 text-slate-400 font-bold text-sm py-3.5 px-5 rounded-2xl cursor-not-allowed';
+
+      // Tahap 1: Pembayaran diterima, mengecek Gamepass
+      banner.className = 'p-3.5 rounded-2xl bg-blue-500/15 border border-cyan-500/40 mb-4';
+      banner.innerHTML = `
+        <div class="flex items-center gap-2.5">
+          <svg class="animate-spin w-4 h-4 text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+          <p class="text-xs font-bold text-cyan-300">Pembayaran Diterima! Mengecek Gamepass ${formatNum(gpPrice)} R$ milik @${state.user.username}...</p>
+        </div>
+      `;
+
+      // Tahap 2: Selesai setelah 1.6 detik
+      setTimeout(() => {
+        banner.className = 'p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 mb-4';
+        banner.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+            </svg>
+            <div>
+              <p class="text-xs font-extrabold text-emerald-300">Robux Berhasil Dikirim!</p>
+              <p class="text-[11px] text-emerald-200/80">Bot telah membeli Gamepass ${formatNum(gpPrice)} R$. Cek Pending Robux di akunmu.</p>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('chk-3').textContent = '✓';
+        document.getElementById('chk-3').className = 'text-emerald-400 font-bold';
+        document.getElementById('chk-3-text').textContent = `Gamepass ${formatNum(gpPrice)} R$ berhasil dibeli!`;
+        document.getElementById('chk-3-text').className = 'text-emerald-300 font-semibold';
+
+        // Kurangi live stock
+        currentStock = Math.max(0, currentStock - gpPrice);
+        document.getElementById('live-stock').textContent = `${formatNum(currentStock)} R$`;
+
+        // Simpan ke riwayat pesanan agar bisa dilacak di bagian Cek Pesanan
+        ordersHistory.unshift({
+          orderId: state.activeOrderId,
+          username: state.user.username,
+          netRobux: net,
+          gpPrice: gpPrice,
+          totalIdr: totalIdr,
+          method: state.paymentMethod.name,
+          status: 'COMPLETED',
+          statusLabel: 'Robux Berhasil Dikirim (Pending 5-7 Hari)',
+          time: 'Baru saja'
+        });
+
+        simBtn.disabled = false;
+        simBtn.textContent = 'Selesai & Lacak Pesanan';
+        simBtn.className = 'w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm py-3.5 px-5 rounded-2xl transition-all';
+        simBtn.onclick = () => {
+          closeCheckoutModal();
+          quickTrack(state.activeOrderId);
+          document.getElementById('cek-pesanan').scrollIntoView({ behavior: 'smooth' });
+          // Kembalikan handler default tombol
+          simBtn.onclick = simulatePaymentFlow;
+        };
+
+        showToast(`Sukses! ${formatNum(net)} Robux telah dikirim ke @${state.user.username}`);
+      }, 1600);
+    }
+
+    // =========================================================================
+    // LACAK STATUS PESANAN
+    // =========================================================================
+    function quickTrack(query) {
+      document.getElementById('track-input').value = query;
+      trackOrder();
+    }
+
+    function trackOrder() {
+      const q = document.getElementById('track-input').value.trim().toLowerCase().replace(/^@/, '');
+      const resultBox = document.getElementById('track-result');
+
+      if (!q) {
+        showToast('Masukkan Order ID atau Username Roblox untuk melacak.');
+        return;
+      }
+
+      const matches = ordersHistory.filter(
+        o => o.orderId.toLowerCase().includes(q) || o.username.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        resultBox.innerHTML = `
+          <div class="p-4 rounded-2xl bg-[#0B1120] border border-slate-800 text-center text-xs text-slate-400">
+            Pesanan dengan kata kunci <strong class="text-white">"${q}"</strong> tidak ditemukan. Pastikan Order ID atau Username sudah benar.
+          </div>
+        `;
+        return;
+      }
+
+      resultBox.innerHTML = matches.map(order => `
+        <div class="p-4 rounded-2xl bg-[#0B1120] border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-mono text-xs font-extrabold text-cyan-400">${order.orderId}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                ${order.statusLabel}
+              </span>
+            </div>
+            <p class="text-sm font-bold text-white mt-1.5">
+              @${order.username} • <span class="text-emerald-400">${formatNum(order.netRobux)} R$ Bersih</span>
+              <span class="text-xs font-normal text-slate-400">(GP: ${formatNum(order.gpPrice)} R$)</span>
+            </p>
+            <p class="text-[11px] text-slate-500 mt-0.5">${order.method} • ${formatIDR(order.totalIdr)} • ${order.time}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Enter key listener untuk input username & track
+    document.getElementById('username-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkRobloxUser();
+    });
+    document.getElementById('track-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') trackOrder();
+    });
+
+    // Inisialisasi awal halaman
+    renderPackages();
+    renderPaymentMethods();
+    renderFaqs();
+    updateSummary();
+  </script>
+</body>
+</html>
